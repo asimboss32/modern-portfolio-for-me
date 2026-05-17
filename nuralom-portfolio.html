@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nur Alom | Fullstack Web Developer</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --bg2: #111118;
+      --card: #16161f;
+      --gold: #c9a84c;
+      --gold2: #e8c97a;
+      --cream: #f5f0e8;
+      --muted: #7a7a8a;
+      --border: rgba(201,168,76,0.18);
+      --glow: 0 0 30px rgba(201,168,76,0.2);
+      --font-head: 'Playfair Display', serif;
+      --font-body: 'DM Sans', sans-serif;
+      --font-mono: 'DM Mono', monospace;
+    }
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--cream); font-family: var(--font-body); overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 3px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); }
+    body::after {
+      content:''; position:fixed; inset:0;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events:none; z-index:999;
+    }
+
+    /* NAVBAR */
+    #navbar {
+      position:fixed; top:0; width:100%; z-index:100;
+      padding:1.2rem 0;
+      background:rgba(10,10,15,0.7);
+      backdrop-filter:blur(20px);
+      border-bottom:1px solid transparent;
+      transition:all .4s;
+    }
+    #navbar.scrolled { border-bottom-color:var(--border); background:rgba(10,10,15,0.96); }
+    .nav-logo { font-family:var(--font-head); font-size:1.4rem; color:var(--gold)!important; text-decoration:none; letter-spacing:1px; }
+    .nav-link { font-size:.78rem; letter-spacing:2px; text-transform:uppercase; color:var(--muted)!important; transition:color .3s; padding:.4rem .9rem!important; font-weight:500; }
+    .nav-link:hover { color:var(--gold)!important; }
+    .navbar-toggler { border-color:var(--border); }
+    .navbar-toggler-icon { background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(201,168,76,0.9)' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e"); }
+
+    /* HERO */
+    #hero { min-height:100vh; display:flex; align-items:center; padding-top:90px; position:relative; overflow:hidden; }
+    .hero-orb { position:absolute; border-radius:50%; filter:blur(80px); pointer-events:none; }
+    .orb1 { width:500px; height:500px; background:radial-gradient(circle,rgba(201,168,76,0.12),transparent 70%); top:-100px; right:-100px; animation:orbFloat 8s ease-in-out infinite; }
+    .orb2 { width:350px; height:350px; background:radial-gradient(circle,rgba(201,168,76,0.07),transparent 70%); bottom:0; left:-50px; animation:orbFloat 11s ease-in-out infinite reverse; }
+    @keyframes orbFloat { 0%,100%{transform:translate(0,0)} 50%{transform:translate(20px,-20px)} }
+
+    .hero-eyebrow { font-family:var(--font-mono); font-size:.72rem; letter-spacing:4px; color:var(--gold); text-transform:uppercase; display:flex; align-items:center; gap:.75rem; margin-bottom:1.5rem; }
+    .hero-eyebrow::before { content:''; width:36px; height:1px; background:var(--gold); }
+    .hero-name { font-family:var(--font-head); font-size:clamp(3.5rem,9vw,7.5rem); font-weight:800; line-height:1; letter-spacing:-2px; margin-bottom:1rem; }
+    .hero-name .line2 { color:var(--gold); display:block; }
+    .hero-role { font-family:var(--font-mono); font-size:clamp(.9rem,2vw,1.1rem); color:var(--muted); margin-bottom:1.8rem; }
+    .typed-cursor { color:var(--gold); animation:blink 1s step-end infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+    .hero-bio { font-size:1rem; color:var(--muted); line-height:1.85; max-width:480px; margin-bottom:2.5rem; }
+
+    .btn-gold { font-family:var(--font-mono); font-size:.75rem; letter-spacing:2px; text-transform:uppercase; padding:.85rem 2.2rem; background:var(--gold); color:var(--bg); border:none; border-radius:2px; text-decoration:none; display:inline-block; font-weight:600; transition:all .3s; }
+    .btn-gold:hover { background:var(--gold2); color:var(--bg); transform:translateY(-2px); box-shadow:0 8px 25px rgba(201,168,76,0.35); }
+    .btn-outline-gold { font-family:var(--font-mono); font-size:.75rem; letter-spacing:2px; text-transform:uppercase; padding:.85rem 2.2rem; border:1px solid var(--border); color:var(--muted); border-radius:2px; text-decoration:none; display:inline-block; transition:all .3s; }
+    .btn-outline-gold:hover { border-color:var(--gold); color:var(--gold); }
+
+    .hero-stats { display:flex; gap:2.5rem; padding-top:2rem; margin-top:2rem; border-top:1px solid var(--border); }
+    .stat-n { font-family:var(--font-head); font-size:2.2rem; color:var(--gold); line-height:1; }
+    .stat-l { font-size:.72rem; color:var(--muted); letter-spacing:1px; text-transform:uppercase; margin-top:.2rem; }
+
+    .hero-card { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:2rem; animation:floatUp 6s ease-in-out infinite; box-shadow:var(--glow); }
+    @keyframes floatUp { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+    .hero-card-title { font-family:var(--font-mono); font-size:.7rem; color:var(--gold); letter-spacing:3px; text-transform:uppercase; margin-bottom:1.5rem; padding-bottom:1rem; border-bottom:1px solid var(--border); }
+    .stack-row { display:flex; align-items:center; gap:1rem; padding:.7rem 0; border-bottom:1px solid rgba(201,168,76,0.07); font-family:var(--font-mono); font-size:.82rem; }
+    .stack-row:last-child { border-bottom:none; }
+    .stack-dot { width:8px; height:8px; border-radius:50%; background:var(--gold); flex-shrink:0; }
+    .stack-label { color:var(--cream); flex:1; }
+    .stack-tag { font-size:.68rem; color:var(--gold); background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.2); padding:.2rem .6rem; border-radius:2px; }
+
+    /* SECTION COMMON */
+    section { padding:100px 0; }
+    .sec-tag { font-family:var(--font-mono); font-size:.7rem; letter-spacing:4px; color:var(--gold); text-transform:uppercase; margin-bottom:.6rem; }
+    .sec-title { font-family:var(--font-head); font-size:clamp(2rem,4vw,3rem); font-weight:800; letter-spacing:-1px; margin-bottom:.8rem; }
+    .sec-line { width:48px; height:2px; background:linear-gradient(90deg,var(--gold),transparent); margin-bottom:3rem; }
+
+    /* ABOUT */
+    #about { background:var(--bg2); }
+    .about-photo-frame { position:relative; display:inline-block; width:100%; max-width:380px; }
+    .about-photo-frame img { width:100%; border-radius:4px; filter:grayscale(20%); border:1px solid var(--border); transition:filter .4s; position:relative; z-index:1; }
+    .about-photo-frame:hover img { filter:grayscale(0%); }
+    .about-photo-frame::before { content:''; position:absolute; top:14px; left:14px; width:100%; height:100%; border:2px solid var(--gold); border-radius:4px; opacity:.3; transition:all .4s; }
+    .about-photo-frame:hover::before { top:8px; left:8px; opacity:.6; }
+    .about-info-grid { display:grid; grid-template-columns:1fr 1fr; gap:.75rem; margin:1.5rem 0 2rem; }
+    .info-item { font-size:.85rem; }
+    .info-item span { color:var(--muted); font-size:.72rem; letter-spacing:1px; text-transform:uppercase; display:block; margin-bottom:.2rem; }
+    .info-item strong { color:var(--cream); }
+    .chip { font-family:var(--font-mono); font-size:.68rem; padding:.3rem .8rem; border:1px solid var(--border); border-radius:2px; color:var(--gold); background:rgba(201,168,76,0.05); display:inline-block; margin:.2rem; letter-spacing:1px; transition:all .3s; }
+    .chip:hover { border-color:var(--gold); background:rgba(201,168,76,0.12); transform:translateY(-2px); }
+
+    /* SKILLS */
+    #skills { background:var(--bg); }
+    .skill-row { margin-bottom:1.4rem; }
+    .skill-meta { display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:.75rem; color:var(--muted); margin-bottom:.45rem; }
+    .skill-meta span:last-child { color:var(--gold); }
+    .skill-track { height:3px; background:rgba(201,168,76,0.1); border-radius:2px; }
+    .skill-fill { height:100%; background:linear-gradient(90deg,var(--gold),var(--gold2)); border-radius:2px; width:0; transition:width 1.3s cubic-bezier(.4,0,.2,1); }
+    .service-mini { background:var(--card); border:1px solid var(--border); border-radius:6px; padding:1.5rem; text-align:center; height:100%; transition:all .3s; }
+    .service-mini:hover { border-color:var(--gold); box-shadow:var(--glow); transform:translateY(-5px); }
+    .service-mini i { font-size:1.8rem; color:var(--gold); margin-bottom:.75rem; display:block; }
+    .service-mini p { font-size:.78rem; color:var(--muted); font-family:var(--font-mono); letter-spacing:1px; margin:0; }
+
+    /* PROJECTS */
+    #projects { background:var(--bg2); }
+    .filter-btn { font-family:var(--font-mono); font-size:.72rem; letter-spacing:2px; text-transform:uppercase; padding:.5rem 1.2rem; border:1px solid var(--border); background:transparent; color:var(--muted); border-radius:2px; cursor:pointer; transition:all .3s; margin:.2rem; }
+    .filter-btn.active, .filter-btn:hover { border-color:var(--gold); color:var(--gold); background:rgba(201,168,76,0.07); }
+    .proj-card { background:var(--card); border:1px solid var(--border); border-radius:6px; overflow:hidden; transition:all .35s; height:100%; display:flex; flex-direction:column; }
+    .proj-card:hover { border-color:rgba(201,168,76,0.4); box-shadow:var(--glow); transform:translateY(-6px); }
+    .proj-badge { font-family:var(--font-mono); font-size:.65rem; color:var(--gold); letter-spacing:2px; text-transform:uppercase; }
+    .proj-title { font-family:var(--font-head); font-size:1.2rem; font-weight:700; margin:.5rem 0; }
+    .proj-desc { font-size:.85rem; color:var(--muted); line-height:1.7; flex:1; }
+    .proj-tech span { font-family:var(--font-mono); font-size:.65rem; color:var(--gold); background:rgba(201,168,76,0.08); border:1px solid rgba(201,168,76,0.2); padding:.18rem .55rem; border-radius:2px; display:inline-block; margin:.15rem; }
+    .proj-img-ph { height:180px; background:linear-gradient(135deg,rgba(201,168,76,0.08),rgba(201,168,76,0.02)); display:flex; align-items:center; justify-content:center; border-bottom:1px solid var(--border); }
+    .proj-img-ph i { font-size:3rem; color:rgba(201,168,76,0.25); }
+    .proj-link { font-family:var(--font-mono); font-size:.72rem; color:var(--muted); text-decoration:none; transition:color .3s; }
+    .proj-link:hover { color:var(--gold); }
+
+    /* RESUME */
+    #resume { background:var(--bg); }
+    .timeline { position:relative; padding-left:2rem; }
+    .timeline::before { content:''; position:absolute; left:0; top:0; bottom:0; width:1px; background:linear-gradient(to bottom,var(--gold),transparent); }
+    .tl-item { position:relative; padding-left:2rem; margin-bottom:2.5rem; }
+    .tl-dot { position:absolute; left:-2.35rem; top:.3rem; width:10px; height:10px; border-radius:50%; background:var(--gold); box-shadow:0 0 10px rgba(201,168,76,0.5); }
+    .tl-period { font-family:var(--font-mono); font-size:.68rem; color:var(--gold); letter-spacing:2px; margin-bottom:.3rem; }
+    .tl-role { font-size:1.05rem; font-weight:600; margin-bottom:.15rem; }
+    .tl-company { font-size:.85rem; color:var(--muted); margin-bottom:.6rem; }
+    .tl-desc { font-size:.85rem; color:var(--muted); line-height:1.7; }
+    .tl-label { font-family:var(--font-mono); font-size:.78rem; letter-spacing:3px; color:var(--gold); text-transform:uppercase; margin-bottom:2rem; }
+
+    /* SERVICES */
+    #services { background:var(--bg2); }
+    .svc-card { background:var(--card); border:1px solid var(--border); border-radius:6px; padding:2rem; height:100%; transition:all .3s; position:relative; overflow:hidden; }
+    .svc-card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,transparent,var(--gold),transparent); transform:scaleX(0); transition:transform .3s; }
+    .svc-card:hover { border-color:rgba(201,168,76,0.3); box-shadow:var(--glow); transform:translateY(-5px); }
+    .svc-card:hover::before { transform:scaleX(1); }
+    .svc-icon { font-size:1.8rem; color:var(--gold); margin-bottom:1rem; }
+    .svc-title { font-family:var(--font-head); font-size:1.15rem; font-weight:700; margin-bottom:.75rem; }
+    .svc-desc { font-size:.87rem; color:var(--muted); line-height:1.75; }
+
+    /* FAQ */
+    #faq { background:var(--bg); }
+    .faq-item { border:1px solid var(--border); border-radius:4px; margin-bottom:.75rem; overflow:hidden; transition:border-color .3s; }
+    .faq-item.open { border-color:rgba(201,168,76,0.35); }
+    .faq-q { padding:1.1rem 1.5rem; display:flex; justify-content:space-between; align-items:center; cursor:pointer; font-weight:500; font-size:.95rem; transition:color .3s; user-select:none; }
+    .faq-q:hover { color:var(--gold); }
+    .faq-q i { color:var(--gold); transition:transform .3s; font-size:.85rem; flex-shrink:0; }
+    .faq-item.open .faq-q i { transform:rotate(45deg); }
+    .faq-a { max-height:0; overflow:hidden; transition:max-height .4s ease; }
+    .faq-a-inner { padding:0 1.5rem 1.1rem; font-size:.88rem; color:var(--muted); line-height:1.7; }
+
+    /* CONTACT */
+    #contact { background:var(--bg2); }
+    .contact-box { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:2.5rem; }
+    .contact-info-item { display:flex; align-items:center; gap:1rem; padding:.9rem 0; border-bottom:1px solid rgba(201,168,76,0.07); font-size:.9rem; }
+    .contact-info-item:last-child { border-bottom:none; }
+    .contact-info-item i { color:var(--gold); font-size:1.1rem; width:20px; text-align:center; }
+    .contact-info-item a { color:var(--cream); text-decoration:none; transition:color .3s; }
+    .contact-info-item a:hover { color:var(--gold); }
+    .form-control { background:rgba(201,168,76,0.04)!important; border:1px solid var(--border)!important; color:var(--cream)!important; border-radius:3px!important; padding:.8rem 1rem!important; font-size:.9rem!important; transition:border-color .3s!important; }
+    .form-control::placeholder { color:var(--muted)!important; }
+    .form-control:focus { border-color:var(--gold)!important; box-shadow:0 0 0 2px rgba(201,168,76,0.1)!important; outline:none!important; }
+    textarea.form-control { resize:vertical; min-height:130px; }
+    .social-row { display:flex; gap:.75rem; margin-top:1.5rem; }
+    .social-btn { width:42px; height:42px; border:1px solid var(--border); border-radius:3px; display:flex; align-items:center; justify-content:center; color:var(--muted); text-decoration:none; font-size:1rem; transition:all .3s; }
+    .social-btn:hover { border-color:var(--gold); color:var(--gold); box-shadow:var(--glow); transform:translateY(-3px); }
+
+    /* FOOTER */
+    footer { background:var(--bg); border-top:1px solid var(--border); padding:2rem 0; text-align:center; }
+    footer p { font-family:var(--font-mono); font-size:.7rem; color:var(--muted); letter-spacing:1px; }
+    footer span { color:var(--gold); }
+
+    /* SCROLL TOP */
+    #scrollTop { position:fixed; bottom:2rem; right:2rem; width:42px; height:42px; border:1px solid var(--gold); background:transparent; color:var(--gold); border-radius:2px; cursor:pointer; opacity:0; transform:translateY(20px); transition:all .3s; z-index:50; font-size:.9rem; }
+    #scrollTop.visible { opacity:1; transform:translateY(0); }
+    #scrollTop:hover { background:var(--gold); color:var(--bg); }
+
+    /* WHATSAPP FLOAT */
+    #wa-float {
+      position: fixed;
+      bottom: 5.5rem;
+      right: 1.8rem;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: .6rem;
+    }
+    #wa-btn {
+      width: 52px; height: 52px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff;
+      font-size: 1.5rem;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.45);
+      cursor: pointer;
+      border: none;
+      transition: all .3s;
+      animation: waPulse 2.5s ease-in-out infinite;
+      text-decoration: none;
+    }
+    #wa-btn:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,211,102,0.6); color:#fff; }
+    @keyframes waPulse {
+      0%,100% { box-shadow: 0 4px 20px rgba(37,211,102,0.45); }
+      50% { box-shadow: 0 4px 30px rgba(37,211,102,0.75), 0 0 0 8px rgba(37,211,102,0.1); }
+    }
+    #wa-tooltip {
+      background: #fff;
+      color: #111;
+      font-family: var(--font-body);
+      font-size: .82rem;
+      font-weight: 600;
+      padding: .55rem 1rem;
+      border-radius: 6px;
+      white-space: nowrap;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.2);
+      opacity: 0;
+      transform: translateX(10px);
+      transition: all .3s ease;
+      pointer-events: none;
+      position: relative;
+    }
+    #wa-tooltip::after {
+      content: '';
+      position: absolute;
+      right: -6px; top: 50%;
+      transform: translateY(-50%);
+      border: 6px solid transparent;
+      border-right: none;
+      border-left-color: #fff;
+    }
+    #wa-tooltip .wa-sub {
+      font-weight: 400;
+      font-size: .72rem;
+      color: #555;
+      display: block;
+      margin-top: .1rem;
+    }
+    #wa-float:hover #wa-tooltip,
+    #wa-float.show-tip #wa-tooltip {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* ANIMATIONS */
+    .fade-up { opacity:0; transform:translateY(28px); transition:opacity .7s ease, transform .7s ease; }
+    .fade-up.on { opacity:1; transform:translateY(0); }
+    .d1{transition-delay:.1s} .d2{transition-delay:.2s} .d3{transition-delay:.3s} .d4{transition-delay:.4s}
+
+    @media(max-width:768px) {
+      .hero-stats { gap:1.2rem; }
+      .about-info-grid { grid-template-columns:1fr; }
+      .contact-box { padding:1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg" id="navbar">
+  <div class="container">
+    <a class="nav-logo" href="#hero">NurAlom</a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+      <ul class="navbar-nav gap-1">
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+        <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="#resume">Resume</a></li>
+        <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+  <div class="container position-relative">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7">
+        <div class="hero-eyebrow fade-up">Available for hire · Remote &amp; On-site</div>
+        <h1 class="hero-name fade-up d1">Nur<span class="line2">Alom.</span></h1>
+        <p class="hero-role fade-up d2"><span id="typed"></span><span class="typed-cursor">|</span></p>
+        <p class="hero-bio fade-up d3">
+          I build fast, secure, and scalable web applications using <strong style="color:var(--cream)">Laravel, PHP, JavaScript, and MySQL</strong> — from responsive frontends to powerful backend systems.
+        </p>
+        <div class="d-flex flex-wrap gap-3 fade-up d4">
+          <a href="#projects" class="btn-gold">View My Work</a>
+          <a href="#contact" class="btn-outline-gold">Hire Me</a>
+        </div>
+        <div class="hero-stats fade-up d4">
+          <div><div class="stat-n">2+</div><div class="stat-l">Years Coding</div></div>
+          <div><div class="stat-n">15+</div><div class="stat-l">Projects Done</div></div>
+          <div><div class="stat-n">5+</div><div class="stat-l">Happy Clients</div></div>
+        </div>
+      </div>
+      <div class="col-lg-5 fade-up d3">
+        <div class="hero-card">
+          <div class="hero-card-title">// tech_stack.json</div>
+          <div class="stack-row"><div class="stack-dot"></div><div class="stack-label">Frontend</div><div class="stack-tag">HTML · CSS · JS</div></div>
+          <div class="stack-row"><div class="stack-dot"></div><div class="stack-label">Framework</div><div class="stack-tag">Laravel · Bootstrap</div></div>
+          <div class="stack-row"><div class="stack-dot"></div><div class="stack-label">Backend</div><div class="stack-tag">PHP · MySQL</div></div>
+          <div class="stack-row"><div class="stack-dot"></div><div class="stack-label">Tools</div><div class="stack-tag">Git · VS Code</div></div>
+          <div class="stack-row"><div class="stack-dot"></div><div class="stack-label">Status</div><div class="stack-tag" style="color:#4ade80;border-color:rgba(74,222,128,.3);background:rgba(74,222,128,.05)">● Open to Work</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5 text-center fade-up">
+        <div class="about-photo-frame d-inline-block">
+          <img src="nuralom.jpeg" alt="Nur Alom – Fullstack Developer"/>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <p class="sec-tag fade-up">01. about me</p>
+        <h2 class="sec-title fade-up d1">Who I Am</h2>
+        <div class="sec-line fade-up d1"></div>
+        <p class="fade-up d2" style="color:var(--muted);line-height:1.85;margin-bottom:1rem;">
+          Hi, I'm <strong style="color:var(--cream)">Nur Alom</strong> — a passionate Fullstack Web Developer from Bangladesh who loves turning ideas into powerful digital experiences. I specialize in building modern, secure, and scalable web applications using <strong style="color:var(--cream)">Laravel, PHP, JavaScript, HTML, CSS,BootsTrap and MySQL</strong>.
+        </p>
+        <p class="fade-up d3" style="color:var(--muted);line-height:1.85;margin-bottom:1.5rem;">
+          I enjoy solving real-world problems through clean code, smart design, and smooth functionality — whether it's an e-commerce platform, business website, or a custom web system. My goal is simple: <strong style="color:var(--gold)">help businesses grow online with reliable web solutions.</strong>
+        </p>
+        <div class="about-info-grid fade-up d3">
+          <div class="info-item"><span>Email</span><strong><a href="mailto:nmnuralom541@gmail.com" style="color:var(--cream);text-decoration:none;">nmnuralom541@gmail.com</a></strong></div>
+          <div class="info-item"><span>Occupation</span><strong>Fullstack Web Developer</strong></div>
+          <div class="info-item"><span>Experience</span><strong>2+ Years of Coding</strong></div>
+          <div class="info-item"><span>Availability</span><strong style="color:#4ade80;">Open to Work ✓</strong></div>
+        </div>
+        <div class="fade-up d4">
+          <p style="font-family:var(--font-mono);font-size:.7rem;color:var(--muted);letter-spacing:2px;margin-bottom:.6rem;">CORE TECHNOLOGIES:</p>
+          <span class="chip">Laravel</span><span class="chip">PHP</span><span class="chip">MySQL</span>
+          <span class="chip">JavaScript</span><span class="chip">HTML5</span><span class="chip">CSS3</span>
+          <span class="chip">Bootstrap</span><span class="chip">Git</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <p class="sec-tag fade-up">02. expertise</p>
+    <h2 class="sec-title fade-up d1">Skills & Tools</h2>
+    <div class="sec-line fade-up d1"></div>
+    <div class="row g-5">
+      <div class="col-lg-6 fade-up d2">
+        <div class="skill-row"><div class="skill-meta"><span>HTML5 & Semantic Markup</span><span>92%</span></div><div class="skill-track"><div class="skill-fill" data-w="92"></div></div></div>
+        <div class="skill-row"><div class="skill-meta"><span>CSS3 & Bootstrap</span><span>90%</span></div><div class="skill-track"><div class="skill-fill" data-w="90"></div></div></div>
+        <div class="skill-row"><div class="skill-meta"><span>JavaScript</span><span>80%</span></div><div class="skill-track"><div class="skill-fill" data-w="80"></div></div></div>
+        <div class="skill-row"><div class="skill-meta"><span>PHP</span><span>88%</span></div><div class="skill-track"><div class="skill-fill" data-w="88"></div></div></div>
+        <div class="skill-row"><div class="skill-meta"><span>Laravel Framework</span><span>90%</span></div><div class="skill-track"><div class="skill-fill" data-w="90"></div></div></div>
+        <div class="skill-row"><div class="skill-meta"><span>MySQL & Database Design</span><span>92%</span></div><div class="skill-track"><div class="skill-fill" data-w="92"></div></div></div>
+      </div>
+      <div class="col-lg-6 fade-up d3">
+        <div class="row g-3">
+          <div class="col-4"><div class="service-mini"><i class="bi bi-layout-text-window-reverse"></i><p>Frontend Dev</p></div></div>
+          <div class="col-4"><div class="service-mini"><i class="bi bi-server"></i><p>Backend Dev</p></div></div>
+          <div class="col-4"><div class="service-mini"><i class="bi bi-database"></i><p>MySQL DB</p></div></div>
+          <div class="col-4"><div class="service-mini"><i class="bi bi-phone"></i><p>Responsive</p></div></div>
+          <div class="col-4"><div class="service-mini"><i class="bi bi-cart3"></i><p>E-Commerce</p></div></div>
+          <div class="col-4"><div class="service-mini"><i class="bi bi-git"></i><p>Git & GitHub</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <p class="sec-tag fade-up">03. portfolio</p>
+    <h2 class="sec-title fade-up d1">Featured Projects</h2>
+    <div class="sec-line fade-up d1"></div>
+    <div class="mb-4 fade-up d2">
+      <button class="filter-btn active" data-filter="all">All Work</button>
+      <button class="filter-btn" data-filter="ecommerce">E-Commerce</button>
+      <button class="filter-btn" data-filter="business">Business</button>
+      <button class="filter-btn" data-filter="portfolio">Portfolio</button>
+    </div>
+    <div class="row g-4" id="proj-grid">
+      <div class="col-lg-6 proj-item fade-up d1" data-cat="ecommerce">
+        <div class="proj-card">
+          <div class="proj-img-ph"><i class="bi bi-cart4"></i></div>
+          <div class="p-3">
+            <div class="proj-badge">E-Commerce · Laravel</div>
+            <div class="proj-title">Dynamic E-Commerce Platform</div>
+            <p class="proj-desc">A fully dynamic e-commerce system with product categories, search, shopping cart, and a complete admin dashboard for managing products and images. Built with clean backend structure.</p>
+            <div class="proj-tech mt-2 mb-3"><span>Laravel</span><span>PHP</span><span>MySQL</span><span>Bootstrap</span></div>
+            <div class="d-flex gap-3">
+              <a href="#" class="proj-link"><i class="bi bi-github me-1"></i>GitHub</a>
+              <a href="#" class="proj-link"><i class="bi bi-box-arrow-up-right me-1"></i>Live Demo</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 proj-item fade-up d2" data-cat="ecommerce">
+        <div class="proj-card">
+          <div class="proj-img-ph"><i class="bi bi-shop"></i></div>
+          <div class="p-3">
+            <div class="proj-badge">E-Commerce · Laravel</div>
+            <div class="proj-title">Modern E-Commerce Store</div>
+            <p class="proj-desc">A modern shopping platform with organized product categories, fast item search, cart system, and a powerful admin panel with clean database architecture and responsive frontend.</p>
+            <div class="proj-tech mt-2 mb-3"><span>Laravel</span><span>MySQL</span><span>JavaScript</span><span>CSS3</span></div>
+            <div class="d-flex gap-3">
+              <a href="#" class="proj-link"><i class="bi bi-github me-1"></i>GitHub</a>
+              <a href="#" class="proj-link"><i class="bi bi-box-arrow-up-right me-1"></i>Live Demo</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 proj-item fade-up d3" data-cat="business">
+        <div class="proj-card">
+          <div class="proj-img-ph"><i class="bi bi-briefcase"></i></div>
+          <div class="p-3">
+            <div class="proj-badge">Business · Website</div>
+            <div class="proj-title">Corporate Business Website</div>
+            <p class="proj-desc">A professional, responsive business website presenting company information and services clearly. Includes service showcase sections and a contact form for client inquiries.</p>
+            <div class="proj-tech mt-2 mb-3"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Bootstrap</span></div>
+            <div class="d-flex gap-3">
+              <a href="#" class="proj-link"><i class="bi bi-github me-1"></i>GitHub</a>
+              <a href="#" class="proj-link"><i class="bi bi-box-arrow-up-right me-1"></i>Live Demo</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 proj-item fade-up d4" data-cat="portfolio">
+        <div class="proj-card">
+          <div class="proj-img-ph"><i class="bi bi-person-badge"></i></div>
+          <div class="p-3">
+            <div class="proj-badge">Portfolio · Personal</div>
+            <div class="proj-title">Developer Portfolio Website</div>
+            <p class="proj-desc">A clean, responsive portfolio website to showcase web development projects, skills, and services. Includes a contact section for client inquiries and collaboration requests.</p>
+            <div class="proj-tech mt-2 mb-3"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Bootstrap</span></div>
+            <div class="d-flex gap-3">
+              <a href="#" class="proj-link"><i class="bi bi-github me-1"></i>GitHub</a>
+              <a href="#" class="proj-link"><i class="bi bi-box-arrow-up-right me-1"></i>Live Demo</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESUME -->
+<section id="resume">
+  <div class="container">
+    <p class="sec-tag fade-up">04. journey</p>
+    <h2 class="sec-title fade-up d1">Resume</h2>
+    <div class="sec-line fade-up d1"></div>
+    <div class="row g-5">
+      <div class="col-lg-6 fade-up d2">
+        <div class="tl-label">// Work Experience</div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-period">Dec 2025 – Present</div>
+            <div class="tl-role">Fullstack Developer</div>
+            <div class="tl-company">TM Marketing Agency</div>
+            <p class="tl-desc">Building and maintaining web applications using PHP and Laravel. Performing code reviews, delivering responsive client-focused solutions, and ensuring clean backend architecture.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-period">Dec 2024 – Dec 2025</div>
+            <div class="tl-role">Frontend Developer</div>
+            <div class="tl-company">Webcoder IT Institute</div>
+            <p class="tl-desc">Developed responsive user interfaces, collaborated with designers to enhance user experience, and implemented modern CSS layouts using Bootstrap.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 fade-up d3">
+        <div class="tl-label">// Education & Training</div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-period">Jun 2024 – Present</div>
+            <div class="tl-role">Fullstack Web Development</div>
+            <div class="tl-company">Webcoder IT Institute</div>
+            <p class="tl-desc">Comprehensive training in HTML, CSS, JavaScript, PHP, and Laravel. Built real-world projects and completed hands-on coding assignments.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-period">2023 – Present</div>
+            <div class="tl-role">Bachelor's Degree (B.Sc.)</div>
+            <div class="tl-company">Gaibandha Government University & College</div>
+            <p class="tl-desc">Pursuing undergraduate studies alongside professional web development work and training.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-period">2021 – 2022</div>
+            <div class="tl-role">Higher Secondary Certificate (HSC)</div>
+            <div class="tl-company">Bhatgram High School & College · Science Group</div>
+            <p class="tl-desc">Completed HSC with major subjects including English and Higher Mathematics.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <p class="sec-tag fade-up">05. services</p>
+    <h2 class="sec-title fade-up d1">What I Build</h2>
+    <div class="sec-line fade-up d1"></div>
+    <div class="row g-4">
+      <div class="col-lg-3 col-md-6 fade-up d1">
+        <div class="svc-card">
+          <div class="svc-icon"><i class="bi bi-cart3"></i></div>
+          <div class="svc-title">E-Commerce Website</div>
+          <p class="svc-desc">High-converting online stores with product management, cart, payment integration, and admin dashboards — built to scale with Laravel and MySQL.</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 fade-up d2">
+        <div class="svc-card">
+          <div class="svc-icon"><i class="bi bi-building"></i></div>
+          <div class="svc-title">Business Website</div>
+          <p class="svc-desc">Professional, responsive business websites that showcase your services clearly, build trust with visitors, and convert them into real clients.</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 fade-up d3">
+        <div class="svc-card">
+          <div class="svc-icon"><i class="bi bi-person-badge"></i></div>
+          <div class="svc-title">Portfolio Website</div>
+          <p class="svc-desc">Clean, modern portfolio websites for freelancers and professionals to highlight their work, build credibility, and attract more clients or job opportunities.</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 fade-up d4">
+        <div class="svc-card">
+          <div class="svc-icon"><i class="bi bi-pencil-square"></i></div>
+          <div class="svc-title">Blog Website</div>
+          <p class="svc-desc">Fast, SEO-friendly blog platforms for content creators and businesses to grow their online audience organically with easy-to-manage layouts.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <div class="col-lg-8 mx-auto">
+      <p class="sec-tag fade-up">06. faq</p>
+      <h2 class="sec-title fade-up d1">Common Questions</h2>
+      <div class="sec-line fade-up d1"></div>
+      <div class="fade-up d2">
+        <div class="faq-item open">
+          <div class="faq-q">How much does a website cost? <i class="bi bi-plus"></i></div>
+          <div class="faq-a"><div class="faq-a-inner">The price depends on the type and features needed. A simple business, portfolio, or blog website starts at an affordable rate. E-commerce or custom solutions may cost more. Contact me for a free quote based on your specific requirements.</div></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">How long will it take to complete my website? <i class="bi bi-plus"></i></div>
+          <div class="faq-a"><div class="faq-a-inner">A simple website typically takes 3–7 days. E-commerce or complex web systems can take 2–4 weeks depending on the number of features and your feedback speed.</div></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Do you build dynamic e-commerce websites? <i class="bi bi-plus"></i></div>
+          <div class="faq-a"><div class="faq-a-inner">Yes! I build fully dynamic e-commerce websites using Laravel and MySQL with product management, categories, shopping cart, and admin panels.</div></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Will my website be mobile-friendly? <i class="bi bi-plus"></i></div>
+          <div class="faq-a"><div class="faq-a-inner">Absolutely. Every website I build is fully responsive and tested across mobile, tablet, and desktop devices using Bootstrap and modern CSS techniques.</div></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Do you offer post-launch support? <i class="bi bi-plus"></i></div>
+          <div class="faq-a"><div class="faq-a-inner">Yes, I provide post-launch support including bug fixes and minor updates. Long-term maintenance packages are also available on request.</div></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">What technologies do you use? <i class="bi bi-plus"></i></div>
+          <div class="faq-a"><div class="faq-a-inner">I primarily use HTML5, CSS3, JavaScript, PHP, Laravel, MySQL, and Bootstrap — a proven and reliable stack for building secure, scalable web applications.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <p class="sec-tag fade-up text-center">07. contact</p>
+    <h2 class="sec-title fade-up d1 text-center">Let's Work Together</h2>
+    <div class="sec-line mx-auto fade-up d1"></div>
+    <div class="row g-4 mt-2">
+      <div class="col-lg-5 fade-up d2">
+        <div class="contact-box h-100">
+          <h5 class="tl-label">// Get In Touch</h5>
+          <p style="font-size:.9rem;color:var(--muted);line-height:1.8;margin-bottom:1.5rem;">
+            Have a project in mind? Looking for a reliable developer? I'm open to freelance work, full-time roles, and collaborations. Drop me a message — I reply within 24 hours.
+          </p>
+          <div class="contact-info-item"><i class="bi bi-envelope"></i><a href="mailto:nmnuralom541@gmail.com">nmnuralom541@gmail.com</a></div>
+          <div class="contact-info-item"><i class="bi bi-whatsapp"></i><a href="https://wa.me/8801302552916" target="_blank">+880 1302-552916 (WhatsApp)</a></div>
+          <div class="contact-info-item"><i class="bi bi-clock"></i><span style="color:var(--cream)">Reply within 24 hours</span></div>
+          <div class="social-row">
+            <a href="#" class="social-btn" title="GitHub"><i class="bi bi-github"></i></a>
+            <a href="#" class="social-btn" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            <a href="#" class="social-btn" title="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="https://wa.me/8801302552916" class="social-btn" title="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7 fade-up d3">
+        <div class="contact-box">
+          <h5 class="tl-label">// Send A Message</h5>
+          <div class="row g-3">
+            <div class="col-md-6"><input type="text" class="form-control" placeholder="Your Name"/></div>
+            <div class="col-md-6"><input type="email" class="form-control" placeholder="Your Email"/></div>
+            <div class="col-12"><input type="text" class="form-control" placeholder="Subject / Project Type"/></div>
+            <div class="col-12"><textarea class="form-control" placeholder="Tell me about your project..."></textarea></div>
+            <div class="col-12"><button class="btn-gold" style="width:100%;text-align:center;cursor:pointer;border:none;display:block;">Send Message →</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Designed & Developed by <span>Nur Alom</span> · <span>2026</span> · All Rights Reserved</p>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<div id="wa-float">
+  <div id="wa-tooltip">
+    💬 Let's discuss your project!
+    <span class="wa-sub">Click to chat on WhatsApp</span>
+  </div>
+  <a id="wa-btn" href="https://wa.me/8801302552916?text=Hi%20Nur%20Alom%2C%20I%20want%20to%20discuss%20a%20web%20project%20with%20you." target="_blank" title="Chat on WhatsApp">
+    <i class="bi bi-whatsapp"></i>
+  </a>
+</div>
+
+<button id="scrollTop"><i class="bi bi-arrow-up"></i></button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // TYPED TEXT
+  const phrases = ['Fullstack Web Developer','Laravel Developer','PHP Developer','Frontend Developer'];
+  let pi=0,ci=0,del=false;
+  const typedEl = document.getElementById('typed');
+  function type(){
+    const w=phrases[pi];
+    typedEl.textContent = del ? w.slice(0,--ci) : w.slice(0,++ci);
+    if(!del && ci===w.length){ del=true; setTimeout(type,1800); return; }
+    if(del && ci===0){ del=false; pi=(pi+1)%phrases.length; }
+    setTimeout(type, del?55:95);
+  }
+  type();
+
+  // NAVBAR SCROLL
+  const nb = document.getElementById('navbar');
+  const st = document.getElementById('scrollTop');
+  window.addEventListener('scroll',()=>{
+    nb.classList.toggle('scrolled', window.scrollY>50);
+    st.classList.toggle('visible', window.scrollY>400);
+  });
+  st.onclick = ()=>window.scrollTo({top:0,behavior:'smooth'});
+
+  // WHATSAPP FLOAT TOOLTIP
+  const waFloat = document.getElementById('wa-float');
+  setTimeout(()=>{ waFloat.classList.add('show-tip'); }, 3000);
+  setTimeout(()=>{ waFloat.classList.remove('show-tip'); }, 7000);
+  document.getElementById('wa-btn').addEventListener('touchstart', function(e){
+    waFloat.classList.toggle('show-tip');
+  }, {passive:true});
+
+  // FADE UP OBSERVER
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('on');
+        e.target.querySelectorAll('.skill-fill').forEach(b=>{ b.style.width=b.dataset.w+'%'; });
+        obs.unobserve(e.target);
+      }
+    });
+  },{threshold:.12});
+  document.querySelectorAll('.fade-up:not(#hero .fade-up)').forEach(el=>obs.observe(el));
+  setTimeout(()=>document.querySelectorAll('#hero .fade-up').forEach(e=>e.classList.add('on')),100);
+
+  // FILTER BUTTONS
+  document.querySelectorAll('.filter-btn').forEach(btn=>{
+    btn.onclick=function(){
+      document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+      this.classList.add('active');
+      const f=this.dataset.filter;
+      document.querySelectorAll('.proj-item').forEach(item=>{
+        item.style.display=(f==='all'||item.dataset.cat===f)?'':'none';
+      });
+    };
+  });
+
+  // FAQ ACCORDION
+  document.querySelectorAll('.faq-q').forEach(q=>{
+    q.onclick=function(){
+      const item=this.parentElement;
+      const ans=item.querySelector('.faq-a');
+      const isOpen=item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i=>{
+        i.classList.remove('open');
+        i.querySelector('.faq-a').style.maxHeight='0';
+      });
+      if(!isOpen){ item.classList.add('open'); ans.style.maxHeight=ans.scrollHeight+'px'; }
+    };
+  });
+  // Open first by default
+  const first=document.querySelector('.faq-item.open .faq-a');
+  if(first) first.style.maxHeight=first.scrollHeight+'px';
+</script>
+</body>
+</html>
